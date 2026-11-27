@@ -45,6 +45,11 @@
     let
       laptop = "eDP-1";
       workMonitor = "Microstep MSI MAG345CQR DD1H255900167";
+      deskMonitor = "Microstep MSI MAG345CQR DD1H214A00052";
+      externalMonitors = [
+        workMonitor
+        deskMonitor
+      ];
     in
     {
       # Use the session-level Wayland service, not the legacy laptop.redshift
@@ -80,9 +85,11 @@
             # Keep the output enabled so Kanshi can configure it with the lid closed.
           };
         }
+      ]
+      ++ lib.concatMap (monitor: [
         {
           output = {
-            criteria = workMonitor;
+            criteria = monitor;
             status = "enable";
             mode = "3440x1440@60Hz";
             scale = 1.0;
@@ -90,7 +97,7 @@
         }
         {
           profile = {
-            name = "work";
+            name = if monitor == workMonitor then "work" else "desk";
             outputs = [
               {
                 criteria = laptop;
@@ -99,12 +106,14 @@
                 position = "0,960";
               }
               {
-                criteria = workMonitor;
+                criteria = monitor;
                 position = "1440,0";
               }
             ];
           };
         }
+      ]) externalMonitors
+      ++ [
         {
           profile = {
             name = "laptop";
@@ -121,17 +130,7 @@
       wayland.windowManager.sway.config = {
         workspaceOutputAssign = map (number: {
           workspace = toString number;
-          output =
-            if number == 4 then
-              [
-                laptop
-                workMonitor
-              ]
-            else
-              [
-                workMonitor
-                laptop
-              ];
+          output = if number == 4 then [ laptop ] ++ externalMonitors else externalMonitors ++ [ laptop ];
         }) (lib.range 1 10);
 
         # Only turn off the panel: retain workspaces and let Kanshi manage geometry.
