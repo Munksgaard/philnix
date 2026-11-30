@@ -58,6 +58,8 @@
       name = "Adwaita-dark";
       package = pkgs.gnome-themes-extra;
     };
+    # libadwaita apps pick up dark mode from the color-scheme preference.
+    gtk4.theme = null;
   };
 
   home.pointerCursor = {
