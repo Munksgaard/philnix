@@ -19,6 +19,7 @@ in
     ./ergodox.nix
     ./futhark.nix
     ./gcompris.nix
+    ./herdr-desktop.nix
     ./livebook.nix
     ./pi-coding-agent.nix
     ./ghostty.nix
