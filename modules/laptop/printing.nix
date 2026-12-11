@@ -29,6 +29,8 @@
     model = "drv:///cupsfilters.drv/pwgrast.ppd";
     ppdOptions = {
       PageSize = "A4";
+      # The generic PPD assumes no duplexer; this printer has one.
+      OptionDuplex = "True";
     };
   }];
 }
