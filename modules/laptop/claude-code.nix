@@ -18,6 +18,8 @@ in
     environment.systemPackages = [
       (agentGit.wrapMainProgramWithUnsignedGit pkgs.claude-code)
       pkgs.libnotify
+      # Plugin hooks (e.g. simple-english's SessionStart hook) run `node`.
+      pkgs.nodejs
     ];
 
     home-manager.users.munksgaard.emacsConfig.extraConfig = ''
